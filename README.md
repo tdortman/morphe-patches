@@ -17,9 +17,11 @@ The patches apply together with the [piko](https://github.com/crimera/piko) patc
 ## Patches list
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/tdortman/morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**7 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-The release workflow writes the list of patches here.
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Twitter**](PATCHES.md#twitter-comtwitterandroid) | 7 | `12.48.1-prod.01` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
 <!-- PATCHES_END -->
 
 ## What the Twitter patches change
