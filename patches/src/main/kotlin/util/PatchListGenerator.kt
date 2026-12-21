@@ -68,7 +68,7 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
                     default = option.default,
                     values = option.values,
                 )
-            }
+            },
         )
     }
 
@@ -82,11 +82,11 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
     jsonObject.addProperty(
         "NOTE",
         "Do NOT manually edit this file. This file is automatically updated when " +
-                "semantic release (release.yml) runs. Manually editing this file can break " +
-                "your releases and break third party tools that use this file. " +
-                "If you are not using semantic release, then on every release regenerate this file " +
-                "by running \"./gradlew generatePatchesList\" and commit patches-list.json with " +
-                "patches-bundle.json"
+            "semantic release (release.yml) runs. Manually editing this file can break " +
+            "your releases and break third party tools that use this file. " +
+            "If you are not using semantic release, then on every release regenerate this file " +
+            "by running \"./gradlew generatePatchesList\" and commit patches-list.json with " +
+            "patches-bundle.json",
     )
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))
@@ -101,12 +101,16 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
  */
 private fun KType.kotlinName(): String {
     val name = (classifier as? KClass<*>)?.qualifiedName ?: classifier.toString()
-    val arguments = if (arguments.isEmpty()) "" else arguments.joinToString(prefix = "<", postfix = ">") {
-        val argumentName = it.type?.kotlinName() ?: return@joinToString "*"
-        when (it.variance) {
-            KVariance.IN -> "in $argumentName"
-            KVariance.OUT -> "out $argumentName"
-            else -> argumentName
+    val arguments = if (arguments.isEmpty()) {
+        ""
+    } else {
+        arguments.joinToString(prefix = "<", postfix = ">") {
+            val argumentName = it.type?.kotlinName() ?: return@joinToString "*"
+            when (it.variance) {
+                KVariance.IN -> "in $argumentName"
+                KVariance.OUT -> "out $argumentName"
+                else -> argumentName
+            }
         }
     }
     return name + arguments + if (isMarkedNullable) "?" else ""

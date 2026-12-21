@@ -52,9 +52,11 @@ tasks {
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
-        argumentProviders.add(CommandLineArgumentProvider {
-            listOf(patchesFile.get().asFile.absolutePath)
-        })
+        argumentProviders.add(
+            CommandLineArgumentProvider {
+                listOf(patchesFile.get().asFile.absolutePath)
+            },
+        )
     }
 
     // Runs D8 on every class in the patches file (the patches and all bundled dependencies)
@@ -79,7 +81,7 @@ tasks {
                     .setMode(CompilationMode.DEBUG)
                     .setMinApiLevel(26)
                     .setOutput(outputPath, OutputMode.ClassFile)
-                    .build()
+                    .build(),
             )
         }
     }
